@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* ─── Light Theme ─────────────────────────────────────── */
+:root,
+[data-theme="light"] {
+  --color-bg: #ede8e0;
+  --color-surface: #e0d9cf;
+  --color-surface-2: #d4cab8;
+  --color-text: #0c0b0a;
+  --color-muted: #3a3530;
+  --color-subtle: #6a6560;
+  --color-accent: #8b0000;
+  --color-accent-light: #b01010;
+  --color-accent-glow: rgba(139, 0, 0, 0.18);
+  --color-border: #a89e92;
+  --color-border-light: #c0b8ae;
+  --color-white: #f8f4ef;
+  --color-gold: #8c6400;
+  --gradient-accent: linear-gradient(135deg, #8b0000 0%, #b01010 100%);
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.18), 0 1px 2px rgba(0,0,0,0.12);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.12);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.20), 0 4px 12px rgba(0,0,0,0.14);
+  --shadow-accent: 0 4px 20px rgba(139, 0, 0, 0.32);
+}
+
+/* ─── Dark Theme ──────────────────────────────────────── */
+[data-theme="dark"] {
+  --color-bg: #080604;
+  --color-surface: #100e0a;
+  --color-surface-2: #181410;
+  --color-text: #f5f0e8;
+  --color-muted: #c8bfb0;
+  --color-subtle: #786e62;
+  --color-accent: #e84040;
+  --color-accent-light: #ff5555;
+  --color-accent-glow: rgba(232, 64, 64, 0.25);
+  --color-border: #38302a;
+  --color-border-light: #4a4038;
+  --color-white: #100e0a;
+  --color-gold: #d4a843;
+  --gradient-accent: linear-gradient(135deg, #c02020 0%, #e84040 100%);
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.6), 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.7), 0 2px 6px rgba(0,0,0,0.5);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.8), 0 4px 12px rgba(0,0,0,0.6);
+  --shadow-accent: 0 4px 24px rgba(232, 64, 64, 0.4);
+}
+
+/* ─── Reset ───────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Inter', 'Noto Sans JP', sans-serif;
+  font-weight: 400;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: 2px;
+  opacity: 0.5;
+}
+
+/* ─── Selection ───────────────────────────────────────── */
+::selection {
+  background: var(--color-accent-glow);
+  color: var(--color-accent);
+}
+
+/* ─── Japanese vertical text ──────────────────────────── */
+.jp-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 300;
+  letter-spacing: 0.25em;
+}
+
+/* ─── Section label ───────────────────────────────────── */
+.section-label {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  opacity: 0.8;
+}
+
+/* ─── Tag pill ────────────────────────────────────────── */
+.tag {
+  display: inline-block;
+  padding: 3px 11px;
+  border: 1px solid var(--color-border);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--color-text);
+  background: var(--color-surface);
+  transition: all 0.25s ease;
+  border-radius: 1px;
+}
+
+.tag:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: var(--color-accent-glow);
+  box-shadow: 0 0 8px var(--color-accent-glow);
+}
+
+/* ─── Card base ───────────────────────────────────────── */
+.card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.3s ease, transform 0.3s ease, background 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* ─── Glowing accent line ─────────────────────────────── */
+.accent-line {
+  display: block;
+  height: 1px;
+  background: var(--gradient-accent);
+  box-shadow: 0 0 6px var(--color-accent-glow);
+}
+
+/* ─── Noise texture overlay (subtle) ─────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* ─── Animations ──────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--color-accent-glow); }
+  50%       { box-shadow: 0 0 16px 4px var(--color-accent-glow); }
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50%       { transform: translateY(8px); opacity: 0.4; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1.2s ease forwards;
+}
+
+.animate-slide-left {
+  animation: slideInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ─── Shimmer text effect ─────────────────────────────── */
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    var(--color-text) 0%,
+    var(--color-accent) 40%,
+    var(--color-gold) 60%,
+    var(--color-text) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ─── Decorative bracket ──────────────────────────────── */
+.bracket-left::before,
+.bracket-right::after {
+  font-family: 'Noto Serif JP', serif;
+  color: var(--color-accent);
+  opacity: 0.4;
+  font-size: 1.2em;
+}
+.bracket-left::before { content: '「'; margin-right: 0.2em; }
+.bracket-right::after  { content: '」'; margin-left:  0.2em; }
+
+/* ─── Section divider ─────────────────────────────────── */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-border) 20%,
+    var(--color-accent) 50%,
+    var(--color-border) 80%,
+    transparent
+  );
+  margin: 0;
+}
+
+/* ─── Glassmorphism surface ───────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="light"] .glass {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+/* ─── Focus style ─────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ─── Smooth theme transition ─────────────────────────── */
+*, *::before, *::after {
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.2s ease;
+}
+
+/* Override transition for elements that shouldn't animate on theme switch */
+.no-transition,
+.no-transition * {
+  transition: none !important;
+}
