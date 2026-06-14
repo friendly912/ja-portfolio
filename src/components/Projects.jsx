@@ -1,4 +1,6 @@
 import { projects } from '../data/portfolio';
+import { projectsEn } from '../data/portfolio.en';
+import { useLang } from '../context/LangContext';
 import SectionHeader from './SectionHeader';
 
 const ExternalIcon = () => (
@@ -9,8 +11,10 @@ const ExternalIcon = () => (
   </svg>
 );
 
-function ProjectCard({ project, index }) {
+function ProjectCard({ project, enData, index, isEn }) {
   const isWide = project.sites && project.sites.length > 0;
+  const displayTitle = isEn && enData ? enData.title : project.title;
+  const displayDesc = isEn && enData ? enData.description : project.description;
 
   return (
     <div
@@ -39,20 +43,15 @@ function ProjectCard({ project, index }) {
         e.currentTarget.style.zIndex = '1';
       }}
     >
-      {/* Top accent line */}
-      <div style={{
-        position: 'absolute', top: 0, left: 0, right: 0,
-        height: '2px', background: 'var(--gradient-accent)',
-      }} />
+      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: 'var(--gradient-accent)' }} />
 
-      {/* Header row */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <span style={{ fontFamily: 'Noto Serif JP, serif', fontSize: '1.8rem', color: 'var(--color-border)', fontWeight: 300, lineHeight: 1 }}>
           {String(index + 1).padStart(2, '0')}
         </span>
         <div style={{ display: 'flex', gap: '0.6rem' }}>
           {project.github && (
-            <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label="コードを見る"
+            <a href={project.github} target="_blank" rel="noopener noreferrer"
               style={{ color: 'var(--color-muted)', transition: 'color 0.2s' }}
               onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
               onMouseLeave={e => e.currentTarget.style.color = 'var(--color-muted)'}>
@@ -62,7 +61,7 @@ function ProjectCard({ project, index }) {
             </a>
           )}
           {project.demo && (
-            <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label="デモを見る"
+            <a href={project.demo} target="_blank" rel="noopener noreferrer"
               style={{ color: 'var(--color-muted)', transition: 'color 0.2s' }}
               onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
               onMouseLeave={e => e.currentTarget.style.color = 'var(--color-muted)'}>
@@ -72,90 +71,47 @@ function ProjectCard({ project, index }) {
         </div>
       </div>
 
-      {/* Title */}
       <div>
         <h3 style={{ fontFamily: 'Noto Serif JP, serif', fontWeight: 500, fontSize: '1.15rem', color: 'var(--color-text)', marginBottom: '0.2rem' }}>
-          {project.title}
+          {displayTitle}
         </h3>
         <span style={{ fontFamily: 'Noto Serif JP, serif', fontSize: '0.72rem', color: 'var(--color-muted)' }}>
-          {project.titleJp}
+          {isEn ? project.title : project.titleJp}
         </span>
       </div>
 
       <span style={{ fontSize: '0.72rem', color: 'var(--color-muted)', letterSpacing: '0.05em' }}>{project.period}</span>
 
       <p style={{ fontSize: '0.88rem', color: 'var(--color-muted)', lineHeight: 1.8 }}>
-        {project.description}
+        {displayDesc}
       </p>
 
-      {/* Sites list — only for WordPress grouped entry */}
       {isWide && (
         <div style={{ marginTop: '0.5rem' }}>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-            gap: '1px',
-            background: 'var(--color-border)',
-          }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1px', background: 'var(--color-border)' }}>
             {project.sites.map((site) => (
-              <div key={site.sector} style={{
-                background: 'var(--color-surface)',
-                padding: '1.2rem 1.4rem',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.5rem',
-                transition: 'background 0.2s',
-              }}
+              <div key={site.sector} style={{ background: 'var(--color-surface)', padding: '1.2rem 1.4rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', transition: 'background 0.2s' }}
                 onMouseEnter={e => e.currentTarget.style.background = 'var(--color-bg)'}
                 onMouseLeave={e => e.currentTarget.style.background = 'var(--color-surface)'}
               >
-                {/* Sector badge + label */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                  <span style={{
-                    fontSize: '0.62rem',
-                    padding: '2px 8px',
-                    background: 'var(--color-accent)',
-                    color: '#fff',
-                    letterSpacing: '0.08em',
-                    fontWeight: 600,
-                    flexShrink: 0,
-                  }}>
-                    {site.sector}
+                  <span style={{ fontSize: '0.62rem', padding: '2px 8px', background: 'var(--color-accent)', color: '#fff', letterSpacing: '0.08em', fontWeight: 600, flexShrink: 0 }}>
+                    {isEn ? site.sectorEn : site.sector}
                   </span>
-                  <a
-                    href={site.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      fontSize: '0.82rem',
-                      color: 'var(--color-text)',
-                      fontWeight: 600,
-                      textDecoration: 'none',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.3rem',
-                      transition: 'color 0.2s',
-                    }}
+                  <a href={site.url} target="_blank" rel="noopener noreferrer"
+                    style={{ fontSize: '0.82rem', color: 'var(--color-text)', fontWeight: 600, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.3rem', transition: 'color 0.2s' }}
                     onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
                     onMouseLeave={e => e.currentTarget.style.color = 'var(--color-text)'}
                   >
-                    {site.label}
+                    {isEn ? site.labelEn : site.label}
                     <span style={{ opacity: 0.5 }}><ExternalIcon /></span>
                   </a>
                 </div>
-                {/* URL */}
-                <span style={{
-                  fontSize: '0.68rem',
-                  color: 'var(--color-muted)',
-                  fontFamily: 'monospace',
-                  letterSpacing: '0.02em',
-                  wordBreak: 'break-all',
-                }}>
+                <span style={{ fontSize: '0.68rem', color: 'var(--color-muted)', fontFamily: 'monospace', wordBreak: 'break-all' }}>
                   {site.url}
                 </span>
-                {/* Description */}
                 <p style={{ fontSize: '0.8rem', color: 'var(--color-muted)', lineHeight: 1.7, marginTop: '0.2rem' }}>
-                  {site.description}
+                  {isEn ? site.descriptionEn : site.description}
                 </p>
               </div>
             ))}
@@ -163,7 +119,6 @@ function ProjectCard({ project, index }) {
         </div>
       )}
 
-      {/* Tags */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.5rem' }}>
         {project.tags.map((tag) => (
           <span key={tag} className="tag">{tag}</span>
@@ -174,19 +129,17 @@ function ProjectCard({ project, index }) {
 }
 
 export default function Projects() {
+  const { isEn } = useLang();
+  const title = isEn ? 'Projects' : 'プロジェクト';
+  const subtitle = isEn ? 'Selected work — crafted with care.' : '選抜作品 — 丁寧に作られました。';
+
   return (
     <section id="projects" style={{ padding: '6rem 2rem', background: 'var(--color-surface)' }}>
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-        <SectionHeader title="プロジェクト" titleJp="プロジェクト" subtitle="選抜作品 — 丁寧に作られました。" />
-
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-          gap: '1px',
-          background: 'var(--color-border)',
-        }}>
+        <SectionHeader title={title} titleJp="プロジェクト" subtitle={subtitle} />
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1px', background: 'var(--color-border)' }}>
           {projects.map((project, i) => (
-            <ProjectCard key={i} project={project} index={i} />
+            <ProjectCard key={i} project={project} enData={projectsEn[i]} index={i} isEn={isEn} />
           ))}
         </div>
       </div>

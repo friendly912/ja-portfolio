@@ -1,20 +1,32 @@
 import { experience } from '../data/portfolio';
+import { experienceEn } from '../data/portfolio.en';
+import { useLang } from '../context/LangContext';
 import SectionHeader from './SectionHeader';
 
 export default function Experience() {
+  const { isEn } = useLang();
+  const title = isEn ? 'Work Experience' : '職務経歴';
+  const items = experience.map((job, i) => ({
+    ...job,
+    role: isEn && experienceEn[i] ? experienceEn[i].role : job.role,
+    company: isEn && experienceEn[i] ? experienceEn[i].company : job.company,
+    period: isEn && experienceEn[i] ? experienceEn[i].period : job.period,
+    bullets: isEn && experienceEn[i] ? experienceEn[i].bullets : job.bullets,
+  }));
+
   return (
     <section id="experience" style={{ padding: '6rem 2rem', maxWidth: '1100px', margin: '0 auto' }}>
-      <SectionHeader title="職務経歴" titleJp="職務経歴" />
+      <SectionHeader title={title} titleJp="職務経歴" />
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
-        {experience.map((job, i) => (
+        {items.map((job, i) => (
           <div key={i} style={{ display: 'grid', gridTemplateColumns: '200px 1fr', gap: '3rem', position: 'relative' }}>
             {/* Timeline line */}
             <div style={{
               position: 'absolute',
               left: '199px',
               top: '8px',
-              bottom: i < experience.length - 1 ? '-8px' : '100%',
+              bottom: i < items.length - 1 ? '-8px' : '100%',
               width: '1px',
               background: 'var(--color-border)',
             }} />
@@ -28,9 +40,7 @@ export default function Experience() {
               </span>
             </div>
 
-            {/* Right: Content */}
             <div style={{ paddingBottom: '3rem', paddingLeft: '2rem', position: 'relative' }}>
-              {/* Dot */}
               <div style={{
                 position: 'absolute',
                 left: '-5px',
@@ -48,8 +58,12 @@ export default function Experience() {
               </h3>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1.2rem' }}>
                 <span style={{ fontSize: '0.88rem', color: 'var(--color-accent)', fontWeight: 600 }}>{job.company}</span>
-                <span style={{ width: '3px', height: '3px', borderRadius: '50%', background: 'var(--color-border)' }} />
-                <span style={{ fontFamily: 'Noto Serif JP, serif', fontSize: '0.78rem', color: 'var(--color-muted)' }}>{job.companyJp}</span>
+                {!isEn && (
+                  <>
+                    <span style={{ width: '3px', height: '3px', borderRadius: '50%', background: 'var(--color-border)' }} />
+                    <span style={{ fontFamily: 'Noto Serif JP, serif', fontSize: '0.78rem', color: 'var(--color-muted)' }}>{job.companyJp}</span>
+                  </>
+                )}
               </div>
 
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>

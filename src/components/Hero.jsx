@@ -1,37 +1,13 @@
 import { personal } from '../data/portfolio';
-
-const SocialIcon = ({ href, label, children }) => (
-  <a
-    href={href}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label={label}
-    style={{
-      display: 'inline-flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      width: '38px',
-      height: '38px',
-      border: '1px solid var(--color-border)',
-      color: 'var(--color-muted)',
-      textDecoration: 'none',
-      transition: 'all 0.2s ease',
-      fontSize: '0.85rem',
-    }}
-    onMouseEnter={e => {
-      e.currentTarget.style.borderColor = 'var(--color-accent)';
-      e.currentTarget.style.color = 'var(--color-accent)';
-    }}
-    onMouseLeave={e => {
-      e.currentTarget.style.borderColor = 'var(--color-border)';
-      e.currentTarget.style.color = 'var(--color-muted)';
-    }}
-  >
-    {children}
-  </a>
-);
+import { personalEn } from '../data/portfolio.en';
+import { useLang } from '../context/LangContext';
 
 export default function Hero() {
+  const { isEn } = useLang();
+  const title = isEn ? personalEn.title : personal.titleJp;
+  const bio = isEn ? personalEn.bio : personal.bio;
+  const location = isEn ? personalEn.location : personal.locationJp;
+
   return (
     <section
       id="about"
@@ -67,6 +43,7 @@ export default function Hero() {
         zIndex: 0,
         filter: 'blur(40px)',
       }} />
+
       {/* Vertical JP decoration */}
       <div
         className="jp-vertical"
@@ -82,21 +59,19 @@ export default function Hero() {
           opacity: 0.6,
         }}
       >
-        ポートフォリオ・{new Date().getFullYear()}
+        {isEn ? `Portfolio · ${new Date().getFullYear()}` : `ポートフォリオ・${new Date().getFullYear()}`}
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '4rem', alignItems: 'center', width: '100%', position: 'relative', zIndex: 1 }}>
         {/* Left: Text */}
         <div className="animate-fade-up">
-          {/* Small label */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
             <span style={{ display: 'block', width: '32px', height: '1px', background: 'var(--color-accent)' }} />
             <span className="section-label" style={{ color: 'var(--color-accent)' }}>
-              {personal.titleJp}
+              {title}
             </span>
           </div>
 
-          {/* Name */}
           <h1 style={{ fontFamily: 'Noto Serif JP, serif', fontWeight: 300, lineHeight: 1.2, marginBottom: '0.5rem' }}>
             <span className="shimmer-text" style={{ display: 'block', fontSize: 'clamp(2.5rem, 5vw, 4rem)', letterSpacing: '-0.02em' }}>
               {personal.name}
@@ -108,14 +83,13 @@ export default function Hero() {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', margin: '1.5rem 0' }}>
             <span style={{ width: '40px', height: '1px', background: 'var(--color-border)' }} />
-            <span style={{ fontSize: '0.88rem', color: 'var(--color-text)', letterSpacing: '0.08em', fontWeight: 500 }}>{personal.title}</span>
+            <span style={{ fontSize: '0.88rem', color: 'var(--color-text)', letterSpacing: '0.08em', fontWeight: 500 }}>{title}</span>
             <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: 'var(--color-accent)', flexShrink: 0 }} />
-            <span style={{ fontSize: '0.82rem', color: 'var(--color-muted)', fontFamily: 'Noto Serif JP, serif' }}>{personal.locationJp}</span>
+            <span style={{ fontSize: '0.82rem', color: 'var(--color-muted)', fontFamily: 'Noto Serif JP, serif' }}>{location}</span>
           </div>
 
-          {/* Bio */}
           <p style={{ maxWidth: '560px', fontSize: '0.95rem', color: 'var(--color-muted)', lineHeight: 2, marginBottom: '2.5rem', fontWeight: 400 }}>
-            {personal.bio}
+            {bio}
           </p>
         </div>
 
@@ -141,12 +115,10 @@ export default function Hero() {
                 </span>
               </div>
             )}
-            {/* Corner accent */}
             <div style={{ position: 'absolute', bottom: '0', right: '0', width: '24px', height: '24px', background: 'var(--color-accent)' }} />
           </div>
         </div>
       </div>
-
 
       <style>{`
         @media (max-width: 768px) {

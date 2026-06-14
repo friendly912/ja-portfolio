@@ -1,9 +1,13 @@
-export default function SectionHeader({ title, titleJp, subtitle }) {
+import { useLang } from '../context/LangContext';
+
+export default function SectionHeader({ title, titleJp, titleEn, subtitle }) {
+  const { isEn } = useLang();
+  const label = isEn ? (titleEn || title) : titleJp;
+
   return (
     <div style={{ marginBottom: '4rem' }}>
-      {/* Label row */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '1.2rem', marginBottom: '1.2rem' }}>
-        <span className="section-label">{titleJp}</span>
+        <span className="section-label">{label}</span>
         <span style={{
           flex: 1,
           height: '1px',
@@ -11,7 +15,6 @@ export default function SectionHeader({ title, titleJp, subtitle }) {
         }} />
       </div>
 
-      {/* Title */}
       <h2 style={{
         fontFamily: 'Noto Serif JP, serif',
         fontWeight: 300,
@@ -23,7 +26,6 @@ export default function SectionHeader({ title, titleJp, subtitle }) {
         display: 'inline-block',
       }}>
         {title}
-        {/* Underline accent */}
         <span style={{
           position: 'absolute',
           bottom: '-6px',
@@ -41,7 +43,6 @@ export default function SectionHeader({ title, titleJp, subtitle }) {
           color: 'var(--color-muted)',
           fontSize: '0.88rem',
           maxWidth: '480px',
-          fontFamily: 'Noto Serif JP, serif',
           letterSpacing: '0.04em',
         }}>
           {subtitle}

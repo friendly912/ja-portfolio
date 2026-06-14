@@ -1,19 +1,31 @@
 import { useState, useEffect } from 'react';
 import { personal } from '../data/portfolio';
 import { useTheme } from '../context/ThemeContext';
+import { useLang } from '../context/LangContext';
 
-const navLinks = [
-  { label: '私について', labelJp: '私について', href: '#about' },
-  { label: '職務経歴', labelJp: '職務経歴', href: '#experience' },
-  { label: 'プロジェクト', labelJp: 'プロジェクト', href: '#projects' },
-  { label: 'スキル', labelJp: 'スキル', href: '#skills' },
-  { label: 'お問い合わせ', labelJp: 'お問い合わせ', href: '#contact' },
+const navLinksJa = [
+  { label: '私について', href: '#about' },
+  { label: '職務経歴', href: '#experience' },
+  { label: 'プロジェクト', href: '#projects' },
+  { label: 'スキル', href: '#skills' },
+  { label: 'お問い合わせ', href: '#contact' },
+];
+
+const navLinksEn = [
+  { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { dark, toggle } = useTheme();
+  const { dark, toggle: toggleTheme } = useTheme();
+  const { lang, toggle: toggleLang } = useLang();
+
+  const navLinks = lang === 'ja' ? navLinksJa : navLinksEn;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -68,7 +80,40 @@ export default function Navbar() {
           ))}
           <li>
             <button
-              onClick={toggle}
+              onClick={toggleLang}
+              aria-label="言語切替"
+              title={lang === 'ja' ? 'Switch to English' : '日本語に切替'}
+              style={{
+                background: 'none',
+                border: '1px solid var(--color-border)',
+                cursor: 'pointer',
+                height: '34px',
+                padding: '0 10px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'var(--color-text)',
+                fontSize: '0.7rem',
+                fontWeight: 600,
+                letterSpacing: '0.05em',
+                transition: 'all 0.2s ease',
+                fontFamily: 'Inter, sans-serif',
+              }}
+              onMouseEnter={e => {
+                e.currentTarget.style.borderColor = 'var(--color-accent)';
+                e.currentTarget.style.color = 'var(--color-accent)';
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.borderColor = 'var(--color-border)';
+                e.currentTarget.style.color = 'var(--color-text)';
+              }}
+            >
+              {lang === 'ja' ? 'EN' : 'JP'}
+            </button>
+          </li>
+          <li>
+            <button
+              onClick={toggleTheme}
               aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
               title={dark ? 'ライトモード' : 'ダークモード'}
               style={{
@@ -149,7 +194,16 @@ export default function Navbar() {
             ))}
             <li>
               <button
-                onClick={toggle}
+                onClick={toggleLang}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-text)', fontSize: '0.9rem', letterSpacing: '0.1em', display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', padding: 0 }}
+              >
+                {lang === 'ja' ? 'English' : '日本語'}
+                <span style={{ fontFamily: 'Noto Serif JP, serif', fontSize: '0.75rem', color: 'var(--color-muted)' }}>{lang === 'ja' ? 'EN' : 'JP'}</span>
+              </button>
+            </li>
+            <li>
+              <button
+                onClick={toggleTheme}
                 style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-text)', fontSize: '0.9rem', letterSpacing: '0.1em', display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', padding: 0 }}
               >
                 {dark ? 'ライトモード' : 'ダークモード'}
