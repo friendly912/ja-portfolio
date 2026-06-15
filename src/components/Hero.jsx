@@ -62,7 +62,7 @@ export default function Hero() {
         {isEn ? `Portfolio · ${new Date().getFullYear()}` : `ポートフォリオ・${new Date().getFullYear()}`}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '4rem', alignItems: 'center', width: '100%', position: 'relative', zIndex: 1 }}>
+      <div className="hero-grid" style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '4rem', alignItems: 'center', width: '100%', position: 'relative', zIndex: 1 }}>
         {/* Left: Text */}
         <div className="animate-fade-up">
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
@@ -94,7 +94,7 @@ export default function Hero() {
         </div>
 
         {/* Right: Avatar */}
-        <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+        <div className="hero-avatar animate-fade-in" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
           <div
             style={{
               width: '180px',
@@ -122,8 +122,24 @@ export default function Hero() {
 
       <style>{`
         @media (max-width: 768px) {
-          #about > div { grid-template-columns: 1fr !important; }
-          #about > div > div:last-child { display: none !important; }
+          #about {
+            padding: 6rem 1.2rem 3rem !important;
+          }
+          #about .hero-grid {
+            grid-template-columns: 1fr !important;
+            gap: 2rem !important;
+          }
+          #about .hero-avatar {
+            display: none !important;
+          }
+          #about .jp-vertical {
+            display: none !important;
+          }
+        }
+        @media (max-width: 640px) {
+          #about {
+            padding: 5.5rem 1rem 2.5rem !important;
+          }
         }
       `}</style>
     </section>

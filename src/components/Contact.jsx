@@ -58,7 +58,7 @@ export default function Contact() {
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
         <SectionHeader title={t.title} titleJp="お問い合わせ" subtitle={t.subtitle} />
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4rem', alignItems: 'start' }}>
+        <div className="contact-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4rem', alignItems: 'start' }}>
           <div>
             <p style={{ fontSize: '0.9rem', color: 'var(--color-muted)', lineHeight: 2, marginBottom: '2.5rem' }}>
               {t.desc}
@@ -128,7 +128,18 @@ export default function Contact() {
 
       <style>{`
         @media (max-width: 768px) {
-          #contact > div > div { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
+          #contact {
+            padding: 4rem 1.2rem !important;
+          }
+          #contact > div > div.contact-grid {
+            grid-template-columns: 1fr !important;
+            gap: 2.5rem !important;
+          }
+        }
+        @media (max-width: 640px) {
+          #contact {
+            padding: 4rem 1rem !important;
+          }
         }
       `}</style>
     </section>

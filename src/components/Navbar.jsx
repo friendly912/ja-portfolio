@@ -218,6 +218,20 @@ export default function Navbar() {
         @media (max-width: 768px) {
           .desktop-nav { display: none !important; }
           .mobile-menu-btn { display: flex !important; }
+          nav {
+            padding: 0 1.2rem !important;
+          }
+          .mobile-menu {
+            padding: 1.2rem 1.2rem !important;
+          }
+        }
+        @media (max-width: 640px) {
+          nav {
+            padding: 0 1rem !important;
+          }
+          .mobile-menu {
+            padding: 1rem !important;
+          }
         }
       `}</style>
     </header>

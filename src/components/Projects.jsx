@@ -88,7 +88,7 @@ function ProjectCard({ project, enData, index, isEn }) {
 
       {isWide && (
         <div style={{ marginTop: '0.5rem' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1px', background: 'var(--color-border)' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1px', background: 'var(--color-border)' }} className="sites-grid">
             {project.sites.map((site) => (
               <div key={site.sector} style={{ background: 'var(--color-surface)', padding: '1.2rem 1.4rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', transition: 'background 0.2s' }}
                 onMouseEnter={e => e.currentTarget.style.background = 'var(--color-bg)'}
@@ -137,12 +137,34 @@ export default function Projects() {
     <section id="projects" style={{ padding: '6rem 2rem', background: 'var(--color-surface)' }}>
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
         <SectionHeader title={title} titleJp="プロジェクト" subtitle={subtitle} />
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1px', background: 'var(--color-border)' }}>
+        <div className="projects-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1px', background: 'var(--color-border)' }}>
           {projects.map((project, i) => (
             <ProjectCard key={i} project={project} enData={projectsEn[i]} index={i} isEn={isEn} />
           ))}
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          #projects {
+            padding: 4rem 1.2rem !important;
+          }
+          .projects-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+        @media (max-width: 640px) {
+          #projects {
+            padding: 4rem 1rem !important;
+          }
+          .projects-grid > div {
+            padding: 1.5rem !important;
+          }
+          .sites-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
     </section>
   );
 }

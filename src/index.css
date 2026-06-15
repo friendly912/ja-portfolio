@@ -270,3 +270,29 @@ body::before {
 .no-transition * {
   transition: none !important;
 }
+
+/* ─── Mobile Responsive ───────────────────────────────── */
+@media (max-width: 768px) {
+  section {
+    padding: 4rem 1.2rem !important;
+  }
+  #about {
+    padding: 6rem 1.2rem 3rem !important;
+  }
+}
+
+@media (max-width: 640px) {
+  section {
+    padding: 4rem 1rem !important;
+  }
+  #about {
+    padding: 5.5rem 1rem 2.5rem !important;
+  }
+  /* Prevent horizontal overflow on small screens */
+  body {
+    overflow-x: hidden;
+  }
+  .jp-vertical {
+    display: none !important;
+  }
+}

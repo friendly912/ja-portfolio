@@ -22,7 +22,7 @@ export default function Experience() {
         {items.map((job, i) => (
           <div key={i} style={{ display: 'grid', gridTemplateColumns: '200px 1fr', gap: '3rem', position: 'relative' }}>
             {/* Timeline line */}
-            <div style={{
+            <div className="exp-timeline-line" style={{
               position: 'absolute',
               left: '199px',
               top: '8px',
@@ -81,8 +81,26 @@ export default function Experience() {
 
       <style>{`
         @media (max-width: 640px) {
-          #experience > div > div { grid-template-columns: 1fr !important; gap: 0.5rem !important; }
-          #experience > div > div > div:first-child { text-align: left !important; padding-right: 0 !important; padding-bottom: 0.5rem !important; }
+          #experience > div > div {
+            grid-template-columns: 1fr !important;
+            gap: 0.5rem !important;
+          }
+          #experience > div > div > div:first-child {
+            text-align: left !important;
+            padding-right: 0 !important;
+            padding-bottom: 0.5rem !important;
+          }
+          #experience > div > div > .exp-timeline-line {
+            display: none !important;
+          }
+          #experience > div > div > div:last-child {
+            padding-left: 1.2rem !important;
+          }
+        }
+        @media (max-width: 768px) {
+          #experience {
+            padding: 4rem 1.2rem !important;
+          }
         }
       `}</style>
     </section>

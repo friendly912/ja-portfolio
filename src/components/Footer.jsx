@@ -32,7 +32,7 @@ export default function Footer() {
   return (
     <footer style={{ background: '#0a0806', color: '#f5f0e8', padding: '4rem 2rem 2rem', borderTop: '1px solid #38302a' }}>
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '3rem', marginBottom: '3rem', paddingBottom: '3rem', borderBottom: '1px solid #38302a' }}>
+        <div className="footer-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '3rem', marginBottom: '3rem', paddingBottom: '3rem', borderBottom: '1px solid #38302a' }}>
           {/* Brand */}
           <div>
             <h3 style={{ fontFamily: 'Noto Serif JP, serif', fontWeight: 400, fontSize: '1.15rem', marginBottom: '0.4rem', color: '#f5f0e8' }}>
@@ -95,7 +95,23 @@ export default function Footer() {
 
       <style>{`
         @media (max-width: 768px) {
-          footer > div > div:first-child { grid-template-columns: 1fr !important; }
+          footer > div > .footer-grid {
+            grid-template-columns: 1fr !important;
+            gap: 2rem !important;
+          }
+          footer {
+            padding: 3rem 1.2rem 1.5rem !important;
+          }
+        }
+        @media (max-width: 640px) {
+          footer {
+            padding: 3rem 1rem 1.5rem !important;
+          }
+          footer > div > div:last-child {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 0.5rem !important;
+          }
         }
       `}</style>
     </footer>

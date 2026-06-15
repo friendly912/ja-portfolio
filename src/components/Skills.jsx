@@ -28,6 +28,7 @@ export default function Skills() {
               {group.items.map((skill, si) => (
                 <div
                   key={si}
+                  className="skill-item"
                   style={{
                     background: 'var(--color-white)',
                     padding: '1.5rem 1rem',
@@ -61,6 +62,22 @@ export default function Skills() {
           </div>
         ))}
       </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          #skills {
+            padding: 4rem 1.2rem !important;
+          }
+          #skills .skill-item {
+            padding: 1rem 0.6rem !important;
+          }
+        }
+        @media (max-width: 640px) {
+          #skills {
+            padding: 4rem 1rem !important;
+          }
+        }
+      `}</style>
     </section>
   );
 }
