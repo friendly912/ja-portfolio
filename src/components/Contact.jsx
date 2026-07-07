@@ -92,7 +92,7 @@ export default function Contact() {
             <div>
               <label htmlFor="contact-name" style={labelStyle}>{t.name}</label>
               <input id="contact-name" type="text" name="name" value={form.name} onChange={handleChange}
-                required placeholder={isEn ? 'Your Name' : '山梨 友之'} style={inputStyle}
+                required placeholder={isEn ? 'Your Name' : 'おもい'} style={inputStyle}
                 onFocus={e => e.target.style.borderColor = 'var(--color-accent)'}
                 onBlur={e => e.target.style.borderColor = 'var(--color-border)'} />
             </div>
